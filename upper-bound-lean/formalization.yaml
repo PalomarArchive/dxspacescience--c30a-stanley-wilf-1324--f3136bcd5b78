@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Unconditional Certified Upper Bound gr(Av(1324)) <= 1027341/78125 = 13.14996480 (C_30a)"
+  description: >-
+    Self-contained unconditional Lean 4.36.0 + Mathlib v4.36.0 formalization
+    proving |Av_n(1324)| <= C * (1027341 / 78125)^n for all n (explicitly
+    C = 1170; 13.14996480 < 13.15), establishing gr(Av(1324)) <= 1027341/78125
+    on teorth/optimizationproblems constant 30a and improving on Brignall
+    (2026, 13.167248) and Bevan-Brignall-Elvey Price-Pantone (2020, 13.5).
+    Adapts the red/blue domino structural decomposition and Theorem 2.1 exact
+    enumeration |D_m| = 2(3m+3)!/((m+2)!(2m+3)!) of BBEPP (2020) — proving the
+    enumeration unconditionally from first principles via Raney's lemma and
+    catalytic power-series elimination — and combines it with injective
+    isolated-point deletion and an 8,192-state exact-integer L = 6
+    supermartingale verified under standard axioms [propext, Classical.choice,
+    Quot.sound] without native_decide.
+  authors:
+    - "G. Du"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05A05"
+    - "05A16"
+
+sources:
+  - title: "A structural characterisation of Av(1324) and new bounds on its growth rate"
+    authors:
+      - "David Bevan"
+      - "Robert Brignall"
+      - "Andrew Elvey Price"
+      - "Jay Pantone"
+    id: "doi:10.1016/j.ejc.2020.103115"
+    type: "paper"
+    location: "European Journal of Combinatorics 88 (2020), 103115"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Substantive upstream source [BBEPP2017] introducing the red/blue domino
+      decomposition of Av(1324) and proving Theorem 2.1 for the exact domino
+      enumeration |D_m| = 2(3m+3)!/((m+2)!(2m+3)!) (yielding C_30a <= 13.5).
+      This formalization proves Theorem 2.1 unconditionally from first principles
+      in Lean 4.36.0 (C30a.Raney, C30a.DominoRecur, C30a.DominoEnum), mechanizes
+      bottom-to-top greedy coloring, and newly proves an injective isolated-point
+      deletion bound paired with an 8,192-state exact-integer L = 6
+      supermartingale tightening the bound to 1027341 / 78125 = 13.14996480.
+  - title: "Shuffle automata and the growth of 1324-avoiding permutations"
+    authors:
+      - "Robert Brignall"
+    id: "arxiv:2610.02535"
+    type: "paper"
+    location: "https://arxiv.org/abs/2610.02535"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Prior rigorous upper bound gr(Av(1324)) <= 13.167248 ([Bri2026]) combining
+      BBEPP dominoes with shuffle automata on constrained interleavings. This
+      formalization follows the domino-interleaving upper-bound direction and
+      newly introduces injective isolated-point deletion (alpha = 117/100)
+      paired with an 8,192-state lookback-length L = 6 exact-integer
+      supermartingale certificate.
+  - title: "A new lower bound for the growth rate of Av(1324)"
+    authors:
+      - "Charles C. Norton"
+    id: "arxiv:2608.20292"
+    type: "paper"
+    location: "arXiv:2608.20292 (2026)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Prior rigorous lower bound gr(Av(1324)) >= 10.412263 ([N2026])."
+  - title: "Optimization Problems: Constant 30a (Stanley-Wilf limit for the permutation pattern 1324)"
+    contributors:
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/30a.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/30a.md"
+    relationship: "background"
+    note: "Public problem table defining C_30a and tracking lower and upper bounds."
+
+related_formalizations: []
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Offline numerical search produced the 8,192-state integer potential
+        vector outside Lean; separately, AI-assisted Lean 4.36.0 formalization
+        and tactic proof synthesis built Raney's lemma, bivariate domino
+        recurrences, catalytic power-series enumeration, greedy coloring,
+        isolated-point deletion, and 8-shard kernel verification of the
+        resulting inequalities (using decide, omega, simp, ring, positivity,
+        norm_num, linarith, nlinarith, and field_simp).
+
+status:
+  scope: >-
+    Complete unconditional formal proof of solution : Av1324C30aUB.TargetStatement
+    on Mathlib v4.36.0 using only [propext, Classical.choice, Quot.sound], with
+    zero external literature dependencies and zero sorry outside Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "solution"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+fidelity:
+  divergences: >-
+    Challenge.lean states Avoids1324 and the existential constant upper bound
+    |Av_n(1324)| <= C * (1027341 / 78125)^n directly on Mathlib Equiv.Perm (Fin n)
+    (explicitly witnessed by C = 1170 in C30a.Main). Limitation: proves an upper
+    bound and does not determine the exact Stanley-Wilf limit of Av(1324).
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Machine-checked in Lean 4.36.0 under standard axioms only; no independent
+    human or third-party referee report accompanies this formalization.
