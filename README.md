@@ -8,9 +8,9 @@ with explicit constant $C = 1170$, establishing $\operatorname{gr}(\operatorname
 
 ## Contents
 
-| Directory | Bound | Main Theorem | Palomar Config |
+| Directory | Bound | Main Theorem | Comparator Config |
 | :--- | :--- | :--- | :--- |
-| [`upper-bound-lean/`](upper-bound-lean/) | $|\operatorname{Av}_n(1324)| \le C \cdot (1027341 / 78125)^n$ ($13.14996480 < 13.15$, $C = 1170$) | `solution` | `upper-bound-lean/comparator.json` |
+| [`upper-bound-lean/`](upper-bound-lean/) | $\lvert\operatorname{Av}_n(1324)\rvert \le C \cdot (1027341 / 78125)^n$ ($13.14996480 < 13.15$, $C = 1170$) | `solution` | `upper-bound-lean/comparator.json` |
 
 See [`upper-bound-lean/README.md`](upper-bound-lean/README.md) for mathematical background, comparison with prior literature, full proof architecture, scope, and build instructions.
 

@@ -9,8 +9,9 @@ project:
     C = 1170; 13.14996480 < 13.15), establishing gr(Av(1324)) <= 1027341/78125
     on teorth/optimizationproblems constant 30a and improving on Brignall
     (2026, 13.167248) and Bevan-Brignall-Elvey Price-Pantone (2020, 13.5).
-    Adapts the red/blue domino structural decomposition and Theorem 2.1 exact
-    enumeration |D_m| = 2(3m+3)!/((m+2)!(2m+3)!) of BBEPP (2020) — proving the
+    Adapts the red/blue domino structural decomposition and the exact domino
+    enumeration formula |D_m| = 2(3m+3)!/((m+2)!(2m+3)!) of Bevan et al. (2020)
+    (Theorem 2 in the accepted manuscript, [BBEPP2017]) — proving the
     enumeration unconditionally from first principles via Raney's lemma and
     catalytic power-series elimination — and combines it with injective
     isolated-point deletion and an 8,192-state exact-integer L = 6
@@ -42,14 +43,15 @@ sources:
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Substantive upstream source [BBEPP2017] introducing the red/blue domino
-      decomposition of Av(1324) and proving Theorem 2.1 for the exact domino
-      enumeration |D_m| = 2(3m+3)!/((m+2)!(2m+3)!) (yielding C_30a <= 13.5).
-      This formalization proves Theorem 2.1 unconditionally from first principles
-      in Lean 4.36.0 (C30a.Raney, C30a.DominoRecur, C30a.DominoEnum), mechanizes
-      bottom-to-top greedy coloring, and newly proves an injective isolated-point
-      deletion bound paired with an 8,192-state exact-integer L = 6
-      supermartingale tightening the bound to 1027341 / 78125 = 13.14996480.
+      Substantive upstream source (tagged [BBEPP2017] after the 2017 preprint
+      arXiv:1711.10325, published 2020) introducing the red/blue domino
+      decomposition of Av(1324) and proving the exact domino enumeration formula
+      |D_m| = 2(3m+3)!/((m+2)!(2m+3)!) (Theorem 2 in the accepted manuscript,
+      yielding C_30a <= 13.5). This formalization proves that enumeration
+      formula from first principles in Lean 4.36.0 (C30a.Raney, C30a.DominoRecur,
+      C30a.DominoEnum), mechanizes bottom-to-top greedy coloring, and uses an
+      injective isolated-point deletion bound paired with an 8,192-state
+      exact-integer L = 6 supermartingale to obtain 1027341 / 78125 = 13.14996480.
   - title: "Shuffle automata and the growth of 1324-avoiding permutations"
     authors:
       - "Robert Brignall"
@@ -59,12 +61,12 @@ sources:
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Prior rigorous upper bound gr(Av(1324)) <= 13.167248 ([Bri2026]) combining
-      BBEPP dominoes with shuffle automata on constrained interleavings. This
-      formalization follows the domino-interleaving upper-bound direction and
-      newly introduces injective isolated-point deletion (alpha = 117/100)
-      paired with an 8,192-state lookback-length L = 6 exact-integer
-      supermartingale certificate.
+      Brignall's 2026 preprint reports the unstarred upper bound
+      gr(Av(1324)) <= 13.167248 ([Bri2026]), combining BBEPP dominoes with
+      shuffle automata on constrained interleavings. This formalization follows
+      the domino-interleaving upper-bound direction and uses injective
+      isolated-point deletion (alpha = 117/100) paired with an 8,192-state
+      lookback-length L = 6 exact-integer supermartingale certificate.
   - title: "A new lower bound for the growth rate of Av(1324)"
     authors:
       - "Charles C. Norton"
@@ -73,7 +75,7 @@ sources:
     location: "arXiv:2608.20292 (2026)"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Prior rigorous lower bound gr(Av(1324)) >= 10.412263 ([N2026])."
+    note: "Norton's 2026 preprint reports the unstarred lower bound gr(Av(1324)) >= 10.412263 ([N2026]); starred lower bounds on constants/30a.md reach 21451/2000 = 10.7255* ([Kaw2026-30a])."
   - title: "Optimization Problems: Constant 30a (Stanley-Wilf limit for the permutation pattern 1324)"
     contributors:
       - name: "Terence Tao"
@@ -84,7 +86,16 @@ sources:
     relationship: "background"
     note: "Public problem table defining C_30a and tracking lower and upper bounds, including tighter unrefereed starred upper-bound candidates [Iqb2026t] (< 13.12447*), [Fra2026d] (13.080539616*), [Gu2026] (12.994*), and [Kaw2026-30a] (64657/5000 = 12.9314*)."
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/rbrignall/1324-lookahead/"
+    relationship: "independent"
+    note: "Partial Lean 4 formalization by R. Brignall covering Proposition 5.3 of [Bri2026] only."
+  - id: "https://github.com/abdulrahimiqbal/verified-world-records/tree/a695c319b510efe2c93ae01a31a8d2c41b2223ea/examples/stanley_wilf_1324_30a"
+    relationship: "independent"
+    note: "Contains a standalone zero-Mathlib Lean 4.36.0 core for the tighter starred bound < 13.12447* ([Iqb2026t], per constants/30a.md)."
+  - id: "https://github.com/zfrzr/certified-combinatorics/tree/679a38a045388bf28ed608737b2ac04d3a766257/projects/stanley-wilf-1324"
+    relationship: "independent"
+    note: "Contains a partial Lean 4 kernel formalization (staircase-to-domino reduction and potential inequality) for the tighter starred bound 13.080539616* ([Fra2026d], per constants/30a.md)."
 
 automation:
   methods:
@@ -102,7 +113,7 @@ status:
   scope: >-
     Complete unconditional formal proof of solution : Av1324C30aUB.TargetStatement
     on Mathlib v4.36.0 using only [propext, Classical.choice, Quot.sound], with
-    zero external literature dependencies and zero sorry outside Challenge.lean.
+    no unproved literature results assumed and zero sorry outside Challenge.lean.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -122,10 +133,13 @@ status:
 
 fidelity:
   divergences: >-
-    Challenge.lean states Avoids1324 and the existential constant upper bound
+    Challenge.lean states Avoids1324 and the uniform exponential counting bound
     |Av_n(1324)| <= C * (1027341 / 78125)^n directly on Mathlib Equiv.Perm (Fin n)
-    (explicitly witnessed by C = 1170 in C30a.Main). Limitation: proves an upper
-    bound and does not determine the exact Stanley-Wilf limit of Av(1324).
+    (explicitly witnessed by C = (10^9 / 10^6) * (117 / 100) = 1170 in C30a.Main).
+    The growth-rate bound gr(Av(1324)) <= 1027341 / 78125 follows by taking
+    n-th roots; existence of the Stanley-Wilf limit is not formalized. Several
+    modules carry private import edges solely to throttle parallel lake build
+    memory. The proof does not determine the exact Stanley-Wilf limit.
 
 review:
   status: "unreviewed"
