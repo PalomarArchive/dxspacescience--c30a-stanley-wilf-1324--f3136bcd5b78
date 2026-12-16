@@ -82,7 +82,7 @@ sources:
     type: "other"
     location: "https://github.com/teorth/optimizationproblems/blob/main/constants/30a.md"
     relationship: "background"
-    note: "Public problem table defining C_30a and tracking lower and upper bounds."
+    note: "Public problem table defining C_30a and tracking lower and upper bounds, including tighter unrefereed starred upper-bound candidates [Iqb2026t] (< 13.12447*), [Fra2026d] (13.080539616*), [Gu2026] (12.994*), and [Kaw2026-30a] (64657/5000 = 12.9314*)."
 
 related_formalizations: []
 

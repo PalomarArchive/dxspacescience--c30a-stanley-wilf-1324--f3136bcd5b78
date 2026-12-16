@@ -1,6 +1,7 @@
 module
 
 public import C30a.Defs
+import C30a.GreedyColoring
 
 @[expose] public section
 

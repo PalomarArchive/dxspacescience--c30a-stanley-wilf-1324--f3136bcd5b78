@@ -5,6 +5,7 @@ public import C30a.Supermartingale
 public import C30a.CertData0
 public import C30a.CertData1
 public import Mathlib.Tactic.IntervalCases
+import C30a.CertVerify6
 
 @[expose] public section
 

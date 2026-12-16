@@ -8,6 +8,7 @@ public import Mathlib.Data.Fintype.Sigma
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import C30a.Raney
 
 @[expose] public section
 

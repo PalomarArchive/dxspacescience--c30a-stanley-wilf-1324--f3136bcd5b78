@@ -1,6 +1,6 @@
 name = "Av1324C30aUB"
 version = "1.0.0"
-defaultTargets = ["C30a", "Challenge", "Solution", "AxiomAudit"]
+defaultTargets = ["Challenge", "Solution", "AxiomAudit"]
 
 [[require]]
 name = "mathlib"
